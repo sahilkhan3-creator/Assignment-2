@@ -6,3 +6,60 @@ body {
 a {
   color: #00B7FF;
 }
+/* Spin Animation */
+.spin-photo {
+  animation: spin 5s linear infinite;
+  transition: transform 0.5s ease;
+}
+
+/* Spin keyframes */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Hero Section Gradient Background with Hover Animation */
+.hero-section {
+  background: linear-gradient(135deg, #eff1f4, #090116);
+  color: white;
+  border-radius: 12px;
+  padding: 80px 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  background-size: 200% 200%;
+  transition: background-position 6s ease;
+}
+
+.hero-section:hover {
+  background-position: right center;
+  animation: gradientShift 6s ease infinite alternate;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: left center;
+  }
+  100% {
+    background-position: right center;
+  }
+}
+/* Button slide animation inside hero gradient */
+.project-btn {
+  position: relative;
+  transition: transform 100s ease;
+}
+
+.hero-section:hover .project-btn {
+  animation: slideSide 1s ease-in-out infinite alternate;
+}
+
+@keyframes slideSide {
+  0% {
+    transform: translateX(-5px);
+  }
+  100% {
+    transform: translateX(5px);
+  }
+}
